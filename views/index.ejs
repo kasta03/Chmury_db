@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projekt Neo4j/Chmura</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding: 30px; background-color: #f8f9fa; }
+        .result-box { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-4 text-center">🍿 Grafowa Baza Filmów (Proof of Concept)</h1>
+        <p class="text-muted text-center">Aplikacja pokazuje, z kim dany aktor grał i w jakich filmach. Zapytanie bazuje na relacjach w Neo4j.</p>
+
+        <form method="GET" action="/" class="d-flex justify-content-center mb-4">
+            <div class="input-group" style="max-width: 500px;">
+                <input type="text" name="actor" class="form-control" placeholder="Wpisz imię aktora (np. Keanu Reeves)" value="<%= actorName %>" required>
+                <button type="submit" class="btn btn-primary">Znajdź Relacje</button>
+            </div>
+        </form>
+
+        <div class="result-box">
+            <% if (typeof error !== 'undefined') { %>
+                <div class="alert alert-danger">Błąd: <%= error %></div>
+            <% } else if (data && data.length > 0) { %>
+                <h3 class="mb-3">Relacje dla: <strong><%= actorName %></strong></h3>
+                <table class="table table-striped table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Aktor (Główny)</th>
+                            <th>Filmy (Relacja)</th>
+                            <th>Współpracownicy (Relacja)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% data.forEach(function(item) { %>
+                            <tr>
+                                <td><%= item.actor %></td>
+                                <td><%= item.movies.join(', ') %></td>
+                                <td><%= item.coStars.join(', ') %></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } else { %>
+                <div class="alert alert-info text-center">
+                    Brak danych lub nie znaleziono aktora <strong><%= actorName %></strong>. Spróbuj 'Tom Cruise' lub 'Laurence Fishburne'.
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
